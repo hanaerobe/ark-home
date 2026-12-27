@@ -1186,16 +1186,17 @@ function openSearch(query = "") {
 }
 
 function handleSearchInputKeydown(event) {
-  if (event.key === "Escape") {
+  const key = typeof event.key === "string" ? event.key : "";
+  if (key === "Escape") {
     event.preventDefault();
     closeDialog(searchDialog);
-  } else if (event.key === "ArrowDown") {
+  } else if (key === "ArrowDown") {
     event.preventDefault();
     updateSearchActive(state.searchActive + 1);
-  } else if (event.key === "ArrowUp") {
+  } else if (key === "ArrowUp") {
     event.preventDefault();
     updateSearchActive(state.searchActive - 1);
-  } else if (event.key === "Enter") {
+  } else if (key === "Enter") {
     event.preventDefault();
     const post = state.searchMatches[state.searchActive] || state.searchMatches[0];
     if (post) openArticle(post.id);
@@ -1752,7 +1753,8 @@ function bindSearch() {
   document.addEventListener("keydown", (event) => {
     const isEditableTarget =
       event.target instanceof Element && Boolean(event.target.closest("input, textarea, select, [contenteditable='true']"));
-    const lowerKey = event.key.toLowerCase();
+    const key = typeof event.key === "string" ? event.key : "";
+    const lowerKey = key.toLowerCase();
     if ((event.ctrlKey || event.metaKey) && lowerKey === "k") {
       event.preventDefault();
       if (searchDialog.open) {
@@ -1763,7 +1765,7 @@ function bindSearch() {
       }
       return;
     }
-    if (event.key === "/" && !isEditableTarget && !document.querySelector("dialog[open]")) {
+    if (key === "/" && !isEditableTarget && !document.querySelector("dialog[open]")) {
       event.preventDefault();
       heroInput.focus({ preventScroll: false });
       heroInput.select();
@@ -1916,7 +1918,8 @@ function bindEditor() {
   });
   editorForm.addEventListener("submit", submitEditor);
   editorForm.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    const key = typeof event.key === "string" ? event.key : "";
+    if ((event.ctrlKey || event.metaKey) && key === "Enter") {
       event.preventDefault();
       editorForm.requestSubmit();
     }
