@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-preference="system" data-breathing="on">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#e8f6ff">
+    <meta name="description" content="蔚蓝之家——记录学习、开发与生活的个人博客。支持 Blue Archive 风格阅读首页，以及用网盘账号密码登录后发布文章。">
+    <title>蔚蓝之家 · 把走过的路，写成光</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/brand/title.png">
+    <link rel="stylesheet" href="assets/ba/ba.css">
+    <link rel="stylesheet" href="assets/ba/ba-cursors.css">
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body class="ba-theme" data-ba-effects="3">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div class="ba-shell site-shell" id="top">
+      <header class="site-topbar" aria-label="网站页眉">
+        <a class="brand" href="#top" aria-label="蔚蓝之家 · 返回首页">
+          <img class="brand-title" src="assets/brand/title.png" width="383" height="199" alt="蔚蓝之家">
+          <span class="brand-sub" aria-hidden="true">
+            <b>BLUE ARCHIVE · READING NOTES</b>
+            <i>把知识写成自己的故事</i>
+          </span>
+        </a>
+        <div class="topbar-side">
+          <span class="top-status" id="top-status" title="正在读取文章库">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="top-status-text">正在读取文章库…</span>
+          </span>
+          <button class="top-search" id="open-search" type="button" aria-label="打开全局搜索" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+              <path d="m15.8 15.8 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+            <span class="top-search__label">搜索</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="account-button" id="open-account" type="button" aria-label="登录发帖账号" aria-haspopup="dialog" aria-controls="account-dialog">
+            <span class="account-button__avatar" id="account-button-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4.8 20c.8-4 3.3-6 7.2-6s6.4 2 7.2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+            </span>
+            <span class="account-button__label" id="account-button-label">登录</span>
+          </button>
+          <button class="prefs-button" id="open-settings" type="button" aria-label="打开阅读设置" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <img src="assets/icons/settings.svg" alt="" width="34" height="29">
+            <span>设置</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="site-main" id="main-content" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow hero-eyebrow">A PLACE FOR NOTES &amp; GROWTH · 蔚蓝之家</p>
+              <h1 id="hero-title">把走过的路，<br><em>写成光。</em></h1>
+              <p class="hero-lede">前端、后端、AI 与成长的思考，都收在这片蓝色里。愿你在这里，<strong>找到下一段值得出发的旅程。</strong></p>
+            </div>
+            <div class="hero-aside" role="note" aria-label="蔚蓝之家内容概览">
+              <span class="aside-number" id="hero-post-count" aria-hidden="true">0</span>
+              <span class="aside-rule" aria-hidden="true"></span>
+              <p class="aside-caption"><strong><span id="hero-post-unit">篇文章</span> · <span id="hero-category-count">0</span> 个分类</strong><br>从基础到实战，慢慢读。</p>
+            </div>
+          </div>
+
+          <div class="search-slab">
+            <form class="search-form" id="hero-search-form" role="search" aria-label="搜索文章">
+              <img class="search-icon" src="assets/icons/search.svg" alt="" width="46" height="39">
+              <label class="sr-only" for="hero-search-input">搜索文章</label>
+              <input class="search-input" id="hero-search-input" name="q" type="search" placeholder="搜索标题、摘要、标签或正文…" autocomplete="off" spellcheck="false" aria-describedby="hero-search-help">
+              <button class="search-button" type="submit">找一找 <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="search-hint" id="hero-search-help">
+              <span>支持标题、摘要、正文与标签 · <b>也可以直接按 Ctrl K</b></span>
+              <span class="hint-right"><kbd>/</kbd> 聚焦搜索 <i>·</i> <kbd>Esc</kbd> 清空</span>
+            </div>
+          </div>
+
+          <div class="quick-row" aria-label="搜索灵感">
+            <span class="quick-label">TRY</span>
+            <div class="quick-topics" id="quick-topics"></div>
+          </div>
+
+          <div class="stats-strip" aria-label="站点数据">
+            <article class="stat">
+              <div class="stat-value"><span class="stat-number" id="stat-posts">0</span><span>POSTS</span></div>
+              <div class="stat-label">篇文章，记录真实的思考</div>
+            </article>
+            <article class="stat">
+              <div class="stat-value"><span class="stat-number" id="stat-categories">0</span><span>CATEGORIES</span></div>
+              <div class="stat-label">个分类，慢慢整理自己的知识</div>
+            </article>
+            <article class="stat">
+              <div class="stat-value"><span class="stat-number" id="stat-tags">0</span><span>TOPICS</span></div>
+              <div class="stat-label">个话题标签，让记录彼此相连</div>
+            </article>
+            <article class="stat">
+              <div class="stat-value"><span class="stat-number" id="stat-days">0</span><span>DAYS</span></div>
+              <div class="stat-label" id="stat-days-label">从写下第一篇开始，持续记录</div>
+            </article>
+          </div>
+        </section>
+
+        <div class="reading-layout">
+          <div class="feed-column">
+            <section class="featured-section" id="featured-section" aria-labelledby="featured-title">
+              <div class="section-head">
+                <h2 class="ba-section-title" id="featured-title">最近文章</h2>
+                <p class="section-note" id="featured-note">从最新的三篇开始，慢慢读。</p>
+              </div>
+              <ol class="featured-list" id="featured-list"></ol>
+            </section>
+
+            <section class="archive-panel" id="archive" aria-labelledby="archive-title">
+              <header class="archive-head">
+                <div>
+                  <p class="eyebrow">FULL ARCHIVE</p>
+                  <h2 id="archive-title">全部文章</h2>
+                </div>
+                <div class="archive-head__side">
+                  <span class="archive-count" id="archive-count">正在读取…</span>
+                  <button class="text-link" id="open-categories" type="button" aria-haspopup="dialog" aria-controls="categories-dialog">按分类浏览 →</button>
+                </div>
+              </header>
+
+              <div class="filter-bar">
+                <div class="filter-chips" id="filter-chips" role="group" aria-label="按分类筛选文章"></div>
+              </div>
+
+              <div class="active-filter" id="active-filter" hidden>
+                <span class="active-filter__label">正在浏览</span>
+                <strong id="active-filter-name"></strong>
+                <button class="active-filter__clear" id="clear-filter" type="button">清除筛选 <span aria-hidden="true">×</span></button>
+              </div>
+
+              <ol class="archive-list" id="archive-list" aria-live="polite"></ol>
+
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-state__mark" id="empty-mark" aria-hidden="true">＋</span>
+                <h3 id="empty-title">这里还很安静。</h3>
+                <p id="empty-description">登录后，写下第一篇属于你的文章。</p>
+                <div class="empty-state__actions">
+                  <button class="ba-button" id="empty-action" type="button">登录并发帖</button>
+                </div>
+              </div>
+
+              <div class="archive-more" id="archive-more">
+                <button class="ba-button" id="load-more" type="button">加载更多 <span aria-hidden="true">＋</span></button>
+                <span class="archive-progress" id="archive-progress" role="status"></span>
+              </div>
+            </section>
+          </div>
+
+          <aside class="reading-aside" aria-label="分类与话题导航">
+            <section class="side-panel category-panel" aria-labelledby="category-title">
+              <p class="eyebrow">EXPLORE BY CATEGORY</p>
+              <div class="side-panel__head">
+                <h2 id="category-title">分类导航</h2>
+                <span class="side-panel__count" id="side-category-count">0</span>
+              </div>
+              <div class="category-grid" id="side-categories"></div>
+            </section>
+
+            <section class="side-panel tag-panel" aria-labelledby="tag-title">
+              <div class="side-panel__head side-panel__head--top">
+                <div>
+                  <p class="eyebrow">POPULAR TOPICS</p>
+                  <h2 id="tag-title">热门话题</h2>
+                </div>
+                <button class="text-link" id="open-tags" type="button" aria-haspopup="dialog" aria-controls="tags-dialog"><span id="open-tags-label">全部 0</span> →</button>
+              </div>
+              <div class="tag-cloud" id="popular-tags"></div>
+            </section>
+
+            <blockquote class="side-quote">
+              <span class="side-quote__mark" aria-hidden="true">“</span>
+              <p>愿每一次思考，都留下清晰的回响。</p>
+              <footer>—— 写给正在成长的你</footer>
+            </blockquote>
+          </aside>
+        </div>
+
+        <section class="home-notes" aria-labelledby="notes-title">
+          <h2 class="sr-only" id="notes-title">阅读小贴士</h2>
+          <article class="note-card">
+            <span class="note-card__index">01 / START HERE</span>
+            <h3>读一篇，慢慢想</h3>
+            <p>从最新的三篇开始。点击标题即可在这里阅读全文；登录后，也可以从文章底部继续编辑或删除。</p>
+          </article>
+          <article class="note-card">
+            <span class="note-card__index">02 / FIND YOUR PATH</span>
+            <h3>按分类或话题探索</h3>
+            <p>分类和热门话题都从已发布文章里自动汇总。底部导航可以打开完整分类与标签，也可以随机遇见一篇。</p>
+          </article>
+          <article class="note-card">
+            <span class="note-card__index">03 / WRITE IT DOWN</span>
+            <h3>把想法留在这里</h3>
+            <p>点击底部中央的「写文章」，用网盘用户名和密码登录后即可发布。标题、摘要、Markdown 正文和标签都会保存到文章库。</p>
+          </article>
+        </section>
+
+        <footer class="site-footer">
+          <p><strong>蔚蓝之家</strong> · 个人阅读与写作空间</p>
+          <p class="site-footer__credits">
+            文章存储于
+            <a href="https://hanaerobe.github.io/netdisk/" target="_blank" rel="noopener noreferrer">我的 Supabase 网盘</a>
+            <span aria-hidden="true">·</span>
+            样式来自
+            <a href="https://github.com/Tommhy0/ba-frontend-style" target="_blank" rel="noopener noreferrer">ba-frontend-style v3.4.0</a>
+          </p>
+        </footer>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="bottom-nav__item is-active" type="button" data-nav="home" aria-current="page">
+          <svg class="bottom-nav__icon" viewBox="0 0 64 54" aria-hidden="true"><use href="assets/icons/nav-icons.svg#nav-home"></use></svg>
+          <span class="bottom-nav__label">首页</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-nav="categories" aria-haspopup="dialog" aria-controls="categories-dialog">
+          <svg class="bottom-nav__icon" viewBox="0 0 64 54" aria-hidden="true"><use href="assets/icons/nav-icons.svg#nav-categories"></use></svg>
+          <span class="bottom-nav__label">分类</span>
+        </button>
+        <button class="bottom-nav__item bottom-nav__item--write" type="button" data-nav="write" aria-haspopup="dialog" aria-controls="editor-dialog">
+          <svg class="bottom-nav__icon" viewBox="0 0 64 54" aria-hidden="true"><use href="assets/icons/nav-icons.svg#nav-write"></use></svg>
+          <span class="bottom-nav__label">写文章</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-nav="tags" aria-haspopup="dialog" aria-controls="tags-dialog">
+          <svg class="bottom-nav__icon" viewBox="0 0 64 54" aria-hidden="true"><use href="assets/icons/nav-icons.svg#nav-tags"></use></svg>
+          <span class="bottom-nav__label">标签</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-nav="about" aria-haspopup="dialog" aria-controls="about-dialog">
+          <svg class="bottom-nav__icon" viewBox="0 0 64 54" aria-hidden="true"><use href="assets/icons/nav-icons.svg#nav-about"></use></svg>
+          <span class="bottom-nav__label">关于</span>
+        </button>
+        <span class="bottom-nav__meta" aria-hidden="true">
+          <time id="nav-time">--:--</time>
+          <span class="nav-motifs">△ × ＋ ○</span>
+        </span>
+      </nav>
+    </div>
+
+    <dialog class="ba-theme ba-dialog search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="search-dialog-title">全局搜索</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭搜索"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body search-dialog__body">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+            <path d="m15.8 15.8 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          <label class="sr-only" for="search-dialog-input">搜索标题、摘要、正文、分类或标签</label>
+          <input id="search-dialog-input" type="search" placeholder="输入关键词开始搜索…" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-status">
+          <kbd>Esc</kbd>
+        </div>
+        <div class="search-meta">
+          <span id="search-status" role="status" aria-live="polite">输入关键词开始搜索</span>
+          <span class="search-tip">↑ ↓ 选择 · Enter 打开</span>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <footer class="ba-dialog__footer search-dialog__footer">
+        <span class="search-dialog__hint">标题、摘要、正文、分类与标签都在搜索范围内</span>
+        <button class="ba-button ba-button--secondary" type="button" data-close>关闭</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog browse-dialog" id="categories-dialog" aria-labelledby="categories-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="categories-dialog-title">全部分类</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭分类"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body">
+        <p class="dialog-intro">选择一个分类，首页会为你筛出对应的文章。</p>
+        <div class="category-cards" id="all-categories"></div>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span id="categories-dialog-summary">共 0 个分类 · 0 篇文章</span>
+        <button class="ba-button ba-button--secondary" type="button" data-close>完成</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog browse-dialog tags-dialog" id="tags-dialog" aria-labelledby="tags-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="tags-dialog-title">话题标签</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭标签"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body">
+        <div class="tag-dialog__toolbar">
+          <p class="dialog-intro">选择一个话题，看看围绕它写下的记录。</p>
+          <label class="tag-filter">
+            <span class="sr-only">筛选标签</span>
+            <input id="tag-filter-input" type="search" placeholder="筛选标签…" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="tag-cloud tag-cloud--dialog" id="all-tags"></div>
+        <p class="tag-empty" id="tag-empty" hidden>没有找到匹配的标签，试试更短的关键词。</p>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span id="tag-dialog-count">共 0 个话题标签</span>
+        <button class="ba-button ba-button--secondary" type="button" data-close>完成</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="settings-dialog-title">阅读设置</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭阅读设置"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body settings-dialog__body">
+        <div class="settings-hero">
+          <p class="eyebrow">PERSONALIZE YOUR READING</p>
+          <h3>让这一页，更适合你。</h3>
+          <p>偏好只保存在这台设备的浏览器里，随时可以恢复默认。</p>
+        </div>
+
+        <section class="ba-option-group" aria-labelledby="theme-label">
+          <h3 class="ba-option-title" id="theme-label">主题模式</h3>
+          <div class="ba-option-choices" role="radiogroup" aria-labelledby="theme-label">
+            <label class="ba-radio"><input type="radio" name="theme-mode" value="system">跟随系统</label>
+            <label class="ba-radio"><input type="radio" name="theme-mode" value="light">浅色</label>
+            <label class="ba-radio"><input type="radio" name="theme-mode" value="dark">深色</label>
+          </div>
+        </section>
+
+        <section class="ba-option-group" aria-labelledby="effects-label">
+          <h3 class="ba-option-title" id="effects-label">动态效果</h3>
+          <div class="ba-setting">
+            <div class="ba-setting__title">点击光效 <output class="ba-setting__value" data-state-label="effects">ON</output></div>
+            <p class="ba-setting__help">点击页面时播放 ba-click-fx 的蓝盘、断环与三角粒子。</p>
+            <button class="ba-button switch-button" type="button" role="switch" aria-checked="true" aria-label="点击光效" data-pref="effects">开启</button>
+          </div>
+          <div class="ba-setting">
+            <div class="ba-setting__title">背景呼吸 <output class="ba-setting__value" data-state-label="breathing">ON</output></div>
+            <p class="ba-setting__help">让几何底纹轻柔呼吸，正文始终保持稳定。</p>
+            <button class="ba-button switch-button" type="button" role="switch" aria-checked="true" aria-label="背景呼吸" data-pref="breathing">开启</button>
+          </div>
+          <div class="ba-setting">
+            <div class="ba-setting__title">点击音效 <output class="ba-setting__value" data-state-label="sound">OFF</output></div>
+            <p class="ba-setting__help">在按钮和链接上播放轻微的 UI 提示音，默认关闭。</p>
+            <button class="ba-button switch-button" type="button" role="switch" aria-checked="false" aria-label="点击音效" data-pref="sound">关闭</button>
+          </div>
+        </section>
+
+        <p class="ba-option-note">当系统开启“减少动态效果”时，点击光效与背景呼吸会自动停用。</p>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span class="ba-help" id="preference-status" role="status" aria-live="polite">设置会立即生效并自动保存。</span>
+        <div class="settings-actions">
+          <button class="ba-button ba-button--secondary" id="reset-preferences" type="button">恢复默认</button>
+          <button class="ba-button" type="button" data-close>完成</button>
+        </div>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog article-dialog" id="article-dialog" aria-labelledby="article-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="article-dialog-title">文章阅读</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭文章阅读"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body article-dialog__body" id="article-dialog-body"></div>
+      <footer class="ba-dialog__footer">
+        <span class="ba-help" id="article-dialog-hint">文章保存在网盘文章库，访客无需登录即可阅读。</span>
+        <div class="settings-actions">
+          <button class="ba-button ba-button--secondary article-manage" id="article-edit" type="button" hidden>编辑</button>
+          <button class="ba-button ba-button--secondary article-delete-button" id="article-delete" type="button" hidden>删除</button>
+          <button class="ba-button" type="button" data-close>继续浏览</button>
+        </div>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="login-dialog-title">发帖登录</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭发帖登录"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body login-dialog__body">
+        <div class="login-hero">
+          <p class="eyebrow">WRITE ACCESS</p>
+          <h3>欢迎回来，写点什么吧。</h3>
+          <p id="login-intro">使用你的网盘用户名和密码登录。登录后即可发布、编辑和删除文章。</p>
+        </div>
+        <form id="login-form" class="login-form" novalidate>
+          <div class="login-field">
+            <label for="login-username">网盘用户名</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" maxlength="60" placeholder="输入网盘用户名" required>
+          </div>
+          <div class="login-field">
+            <label for="login-password">密码</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="200" placeholder="至少 6 位" required>
+              <button class="password-toggle" id="toggle-password" type="button" aria-label="显示密码" aria-pressed="false">显示</button>
+            </div>
+          </div>
+          <p class="login-message" id="login-message" role="alert" hidden></p>
+          <div class="login-actions">
+            <button class="ba-button ba-button--accent" id="login-submit" type="submit">登录并继续</button>
+            <button class="ba-button ba-button--secondary" type="button" data-close>取消</button>
+          </div>
+        </form>
+        <p class="login-help">使用「我的网盘」已有的用户名和密码。还没有账号？先到 <a href="https://hanaerobe.github.io/netdisk/" target="_blank" rel="noopener noreferrer">网盘页面</a> 注册，再由管理员加入发帖白名单。</p>
+      </div>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="account-dialog-title">我的账号</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭账号"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body account-dialog__body">
+        <div class="account-profile">
+          <span class="account-avatar" id="account-avatar" aria-hidden="true">蔚</span>
+          <div>
+            <p class="eyebrow">NETDISK ACCOUNT</p>
+            <h3 id="account-name">—</h3>
+            <p class="account-role" id="account-role">已登录</p>
+          </div>
+        </div>
+        <div class="account-actions">
+          <button class="ba-button" id="account-write" type="button">写一篇文章</button>
+          <button class="ba-button ba-button--secondary" id="account-logout" type="button">退出登录</button>
+        </div>
+        <p class="account-note" id="account-note">文章保存在网盘项目的公开文章桶中。退出登录后，访客依然可以阅读文章。</p>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span class="ba-help">这里与网盘共用同一个 Supabase 登录状态。</span>
+        <button class="ba-button ba-button--secondary" type="button" data-close>完成</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog editor-dialog" id="editor-dialog" aria-labelledby="editor-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="editor-dialog-title">写文章</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭文章编辑器"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <form class="editor-form" id="editor-form" novalidate>
+        <div class="ba-dialog__body editor-dialog__body">
+          <div class="editor-intro">
+            <p class="eyebrow" id="editor-eyebrow">COMPOSE A NEW STORY</p>
+            <p id="editor-intro-text">把此刻的想法写下来。发布后会立即出现在首页，并保存到你的网盘文章库。</p>
+          </div>
+          <div class="editor-field">
+            <label for="post-title">标题 <em aria-hidden="true">*</em></label>
+            <input id="post-title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="给这篇文章起一个清楚的名字" required>
+          </div>
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="post-category">分类</label>
+              <input id="post-category" name="category" type="text" list="category-suggestions" maxlength="24" autocomplete="off" placeholder="例如：学习笔记">
+            </div>
+            <div class="editor-field">
+              <label for="post-tags">标签 <small>用逗号分隔</small></label>
+              <input id="post-tags" name="tags" type="text" maxlength="200" autocomplete="off" placeholder="例如：前端, React, 复盘">
+            </div>
+          </div>
+          <datalist id="category-suggestions"></datalist>
+          <div class="editor-field">
+            <label for="post-summary">摘要 <small>可选，会显示在首页卡片里</small></label>
+            <textarea id="post-summary" name="summary" rows="2" maxlength="240" placeholder="一两句话，告诉读者这篇文章在讲什么"></textarea>
+          </div>
+          <div class="editor-body-head">
+            <div class="editor-tabs" role="tablist" aria-label="正文编辑方式">
+              <button class="editor-tab is-active" id="editor-tab-edit" type="button" role="tab" aria-selected="true" aria-controls="post-content">编辑</button>
+              <button class="editor-tab" id="editor-tab-preview" type="button" role="tab" aria-selected="false" aria-controls="editor-preview">预览</button>
+            </div>
+            <span class="editor-tools">Markdown · <span id="editor-count">0 字</span></span>
+          </div>
+          <label class="sr-only" for="post-content">正文 Markdown</label>
+          <textarea id="post-content" name="content" class="editor-content" rows="13" maxlength="200000" placeholder="# 从这里开始写&#10;&#10;支持 Markdown：二级标题、列表、引用、代码块、链接和图片。" spellcheck="false" required></textarea>
+          <div class="markdown-body editor-preview" id="editor-preview" hidden></div>
+          <p class="editor-message" id="editor-message" role="alert" hidden></p>
+        </div>
+        <footer class="ba-dialog__footer editor-footer">
+          <span class="ba-help" id="editor-status">发布后会立即出现在首页和文章库。</span>
+          <div class="settings-actions">
+            <button class="ba-button ba-button--secondary" type="button" data-close>关闭</button>
+            <button class="ba-button ba-button--accent" id="editor-publish" type="submit">发布文章</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="confirm-dialog-title">删除文章</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭删除确认"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body confirm-dialog__body">
+        <span class="confirm-mark" aria-hidden="true">!</span>
+        <h3>确定要删除这篇文章吗？</h3>
+        <p id="confirm-dialog-text">删除后，它会从首页和文章库里消失，且无法恢复。</p>
+        <p class="confirm-message" id="confirm-message" role="alert" hidden></p>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span class="ba-help">删除操作不可撤销。</span>
+        <div class="settings-actions">
+          <button class="ba-button ba-button--secondary" id="confirm-cancel" type="button">保留文章</button>
+          <button class="ba-button ba-button--accent" id="confirm-delete" type="button">确认删除</button>
+        </div>
+      </footer>
+    </dialog>
+
+    <dialog class="ba-theme ba-dialog about-dialog" id="about-dialog" aria-labelledby="about-dialog-title">
+      <header class="ba-dialog__header">
+        <h2 class="ba-heading" id="about-dialog-title">关于这里</h2>
+        <button class="ba-dialog__close" type="button" data-close aria-label="关闭关于"><i class="ba-icon ba-icon--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="ba-dialog__body about-dialog__body">
+        <p class="about-lead">这里是「蔚蓝之家」——一个 Blue Archive 风格的个人阅读与写作空间。</p>
+        <div class="about-facts">
+          <section>
+            <span class="about-facts__index">01 / CONTENT</span>
+            <h3>文章保存在哪里？</h3>
+            <p>文章由管理员登录后发布，保存在这个账号的 <a href="https://hanaerobe.github.io/netdisk/" target="_blank" rel="noopener noreferrer">Supabase 网盘项目</a> 里：公开文章桶 <code>ark-blog</code> 下的 <code>posts/&lt;id&gt;.json</code>。首页每次打开都会读取最新文章。</p>
+          </section>
+          <section>
+            <span class="about-facts__index">02 / STYLE</span>
+            <h3>这套界面是怎样做出来的？</h3>
+            <p>视觉规则来自 <a href="https://github.com/Tommhy0/ba-frontend-style" target="_blank" rel="noopener noreferrer">ba-frontend-style v3.4.0</a>：藏青与天蓝、圆润的粗标题、斜面入口卡、克制的黄色强调和几何背景。主标题字标使用仓库中的 bluearchive-logo 生成器制作。</p>
+          </section>
+          <section>
+            <span class="about-facts__index">03 / READ &amp; WRITE</span>
+            <h3>阅读和发帖</h3>
+            <p>访客无需登录，可以直接阅读、搜索和按分类筛选。点击底部中央的「写文章」，使用网盘用户名和密码登录后即可发布。发帖权限由 Supabase 的管理员白名单在数据库层强制校验。</p>
+          </section>
+        </div>
+        <p class="about-note">本页为非官方界面练习，不包含游戏原画、角色立绘或官方字标。点击光效使用仓库附带的 ba-click-fx 1.3.9；文章内容与发布账号由站点管理员维护。</p>
+      </div>
+      <footer class="ba-dialog__footer">
+        <span class="ba-help">愿你读得开心，也写得开心。</span>
+        <div class="settings-actions">
+          <a class="ba-button ba-button--secondary" href="https://hanaerobe.github.io/netdisk/" target="_blank" rel="noopener noreferrer">打开我的网盘 ↗</a>
+          <button class="ba-button" type="button" data-close>知道了</button>
+        </div>
+      </footer>
+    </dialog>
+
+    <div class="ba-theme ba-toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>
+      <p class="noscript-note">请启用 JavaScript 来读取云端文章，并使用搜索、分类筛选、登录发帖与阅读设置。</p>
+    </noscript>
+    <script src="assets/vendor/supabase-js-2.121.0.js"></script>
+    <script src="assets/vendor/marked-18.4.4.umd.js"></script>
+    <script src="assets/vendor/dompurify-3.5.2.min.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

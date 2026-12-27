@@ -1,0 +1,12 @@
+# Local QA artifacts and browser profiles
+_research/
+_shots/
+_edge-profile*/
+*.log
+
+# Local secrets – never commit credentials
+*credentials*
+*.local
+.env
+.env.*
+.supabase/

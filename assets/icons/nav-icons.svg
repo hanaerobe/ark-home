@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="navSky" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#a9f2ff"/>
+      <stop offset=".58" stop-color="#54d9ff"/>
+      <stop offset="1" stop-color="#3394d8"/>
+    </linearGradient>
+    <linearGradient id="navWhite" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".58" stop-color="#f3fbff"/>
+      <stop offset="1" stop-color="#b8dafa"/>
+    </linearGradient>
+    <linearGradient id="navBlue" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#4fbcfa"/>
+      <stop offset=".58" stop-color="#2784e8"/>
+      <stop offset="1" stop-color="#1953a8"/>
+    </linearGradient>
+    <linearGradient id="navSun" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#fff785"/>
+      <stop offset=".58" stop-color="#ffdf30"/>
+      <stop offset="1" stop-color="#ffad26"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="nav-home" viewBox="0 0 64 54">
+    <ellipse cx="32" cy="49.5" rx="25" ry="2.8" fill="#2d598d" opacity=".17"/>
+    <g stroke="#21486f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+      <path d="M10 27 32 9l22 18-4.6 5L32 18.8 14.6 32Z" fill="url(#navSky)"/>
+      <path d="M14.6 26.8 18 29l14-12.5" fill="none" stroke="#e9fcff" stroke-width="1.9"/>
+      <rect x="14.5" y="28" width="35" height="19" rx="3.2" fill="url(#navWhite)"/>
+      <rect x="19" y="33" width="7.5" height="7" rx="1.2" fill="url(#navSky)" stroke-width="1.7"/>
+      <path d="M30.4 49V35.2c0-1.2 1-2.2 2.2-2.2h3.8c1.2 0 2.2 1 2.2 2.2V49" fill="url(#navBlue)"/>
+      <circle cx="35" cy="40.6" r="1.3" fill="#ffe45c" stroke="none"/>
+      <path d="M9.8 46.9c11.6 3.6 32 3.8 44.4 0" fill="none" stroke="#65c7f0" stroke-width="1.6"/>
+      <path d="m51.7 3.8 1.9 5.4 5.5 1.9-5.5 1.9-1.9 5.4-1.9-5.4-5.5-1.9 5.5-1.9Z" fill="url(#navSun)" stroke-width="1.6"/>
+    </g>
+  </symbol>
+
+  <symbol id="nav-categories" viewBox="0 0 64 54">
+    <ellipse cx="32" cy="49.2" rx="25" ry="2.8" fill="#2d598d" opacity=".17"/>
+    <g stroke="#21486f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+      <g transform="rotate(-4 19 17)">
+        <rect x="7.5" y="7" width="22.5" height="19" rx="3.4" fill="url(#navSky)"/>
+        <path d="M12 12.2h11.5M12 16.6h7.5" stroke="#fff" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(4 43 16)">
+        <rect x="32.5" y="6.5" width="23" height="19" rx="3.4" fill="url(#navWhite)"/>
+        <rect x="37" y="11" width="6.6" height="8.8" rx="1.2" fill="url(#navSun)" stroke-width="1.6"/>
+        <path d="M47 14h4.5M47 18h3" stroke="#2784e8" stroke-width="2"/>
+      </g>
+      <g transform="rotate(3 19 37)">
+        <rect x="7.5" y="28" width="22.5" height="18.5" rx="3.4" fill="url(#navBlue)"/>
+        <path d="M13 34.5h10M13 39.4h6.5" stroke="#d7f8ff" stroke-width="2.1"/>
+        <path d="m35.5 27.7 2.1-1.9 1.9 2.1 2.3-1.7" fill="none" stroke="#fff" stroke-width="2"/>
+      </g>
+      <g transform="rotate(-3 43 37)">
+        <rect x="32.5" y="28" width="23" height="18.5" rx="3.4" fill="url(#navSun)"/>
+        <path d="m44 32.4 3.4 4.1 4.1-4.5M43.8 43h7" stroke="#654a11" stroke-width="2.4"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="nav-tags" viewBox="0 0 64 54">
+    <ellipse cx="32" cy="49.3" rx="23" ry="2.8" fill="#2d598d" opacity=".17"/>
+    <g stroke="#21486f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+      <g transform="rotate(15 42 22)">
+        <path d="M27 11 35 5h21a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H35l-8-7Z" fill="url(#navBlue)"/>
+        <circle cx="35" cy="11.5" r="2.3" fill="#ffe45c" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(-12 28 29)">
+        <path d="M7 23 18 11h27a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H18L7 30Z" fill="url(#navWhite)"/>
+        <path d="M10.6 22.6 19 13.4h25.5a1.5 1.5 0 0 1 1.5 1.5v4.4" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="16" cy="24" r="4.3" fill="url(#navSun)" stroke-width="1.8"/>
+        <path d="M26 19.3h16.5M26 25h12M26 30.7h7" stroke="#2388da" stroke-width="2.5"/>
+        <path d="M8.5 31 18 41.4h25" fill="none" stroke="#5ac8f2" stroke-width="1.8"/>
+      </g>
+      <path d="m51.8 3.6 1.8 5.1 5.2 1.8-5.2 1.8-1.8 5.1-1.8-5.1-5.2-1.8 5.2-1.8Z" fill="url(#navSun)" stroke-width="1.6"/>
+      <path d="m9.4 8.5 1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2Z" fill="#fff" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <symbol id="nav-about" viewBox="0 0 64 54">
+    <ellipse cx="31" cy="49.3" rx="24" ry="2.8" fill="#2d598d" opacity=".17"/>
+    <g stroke="#21486f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+      <path d="M6.8 15.8c7-2.2 15.1-1.6 22.1 2.6v27.4c-7-4.2-15.1-4.8-22.1-2.6Z" fill="url(#navSky)"/>
+      <path d="M57.2 15.8c-7-2.2-15.1-1.6-22.1 2.6v27.4c7-4.2 15.1-4.8 22.1-2.6Z" fill="url(#navWhite)"/>
+      <path d="M58.3 15.6c-7.6-1.7-15.5-1.1-23.2 2.9M8.1 16c6.8-1.6 14.3-1 21.1 2.3" fill="none" stroke="#e9fcff" stroke-width="1.9"/>
+      <path d="M11.5 22.4c4.1-.5 8-.1 11.8 1.2M11.5 28c4.1-.5 8-.1 11.8 1.2M11.5 33.7c4.1-.5 8-.1 11.8 1.2" fill="none" stroke="#fff" stroke-width="1.9"/>
+      <path d="M38 23.4c4.2-1.6 8.4-2 12.7-1.5M38 29c4.2-1.6 8.4-2 12.7-1.5M38 34.6c3.2-1.2 6.4-1.8 9.6-1.7" fill="none" stroke="#2388da" stroke-width="2"/>
+      <circle cx="50.1" cy="16.3" r="11.2" fill="url(#navSun)" stroke-width="2.1"/>
+      <path d="M50.1 11.5v.5m0 4v5.6" fill="none" stroke="#5b3f07" stroke-width="3.4"/>
+      <path d="m10.6 6.8 1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5Z" fill="url(#navSky)" stroke-width="1.5"/>
+    </g>
+  </symbol>
+
+  <symbol id="nav-write" viewBox="0 0 64 54">
+    <ellipse cx="32" cy="49.4" rx="24" ry="2.8" fill="#2d598d" opacity=".17"/>
+    <g stroke="#21486f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+      <g transform="rotate(-8 29 25)">
+        <rect x="13" y="5.5" width="32" height="40" rx="4" fill="url(#navWhite)"/>
+        <path d="M17.2 7v38" stroke="#6dd3fa" stroke-width="2.1"/>
+        <rect x="20" y="12" width="20" height="5" rx="1.2" fill="url(#navSky)" stroke-width="1.7"/>
+        <path d="M22 25.4h16M22 31.5h12M22 37.5h8" stroke="#71bce7" stroke-width="2.2"/>
+        <path d="M17.2 45.3c7.4 3.8 18 3.8 25.5 0" fill="none" stroke="#c2edff" stroke-width="1.7"/>
+      </g>
+      <g transform="rotate(37 46 36)">
+        <rect x="42" y="16" width="9.5" height="30" rx="2.6" fill="url(#navBlue)"/>
+        <rect x="42" y="16" width="9.5" height="5.2" rx="2" fill="url(#navSun)" stroke-width="1.7"/>
+        <path d="M44.3 24v12" stroke="#b6f5ff" stroke-width="1.8"/>
+        <path d="M44.2 46h5.1L46.7 53Z" fill="url(#navSun)"/>
+        <path d="M46.7 48.4V52" stroke="#64470c" stroke-width="1.4"/>
+      </g>
+      <path d="m52 3.9 1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7Z" fill="url(#navSun)" stroke-width="1.6"/>
+      <path d="m8.6 10.2 1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1Z" fill="#72daff" stroke-width="1.4"/>
+    </g>
+  </symbol>
+</svg>
